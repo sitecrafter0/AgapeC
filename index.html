@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agape Construction — Home</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --dark: #0a0a0a;
+    --green: #0f3d1f;
+    --green-light: #e8f7ec;
+    --green-accent: #17a84a;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f7f7f7;
+    color: #1a1a1a;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    width: 100%;
+    background: rgba(0,0,0,0.95);
+    color: white;
+    padding: 18px 40px;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  .brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: 0.3s;
+  }
+
+  nav a:hover {
+    color: var(--green-accent);
+    transform: translateY(-2px);
+  }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 22px;
+  }
+
+  .hamburger div {
+    width: 28px;
+    height: 3px;
+    background: white;
+    border-radius: 5px;
+    transition: 0.3s;
+  }
+
+  /* Mobile nav */
+  .mobile-nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding-top: 130px;
+    padding-left: 40px;
+    transition: 0.5s ease;
+    z-index: 999;
+  }
+  .mobile-nav.show { right: 0; }
+  .mobile-nav a { color: white; font-size: 1.6rem; text-decoration: none; }
+
+  /* HERO */
+  .hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+  .hero {
+    position: relative;
+    height: 90vh;
+    width: 90%;
+    max-width: 1200px;
+    margin: 100px auto 0 auto;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.35);
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    max-width: 900px;
+    width: 90%;
+    padding: 20px;
+  }
+  .hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0; /* make sure it's behind the content */
+}
+
+
+  .hero-content h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+
+  .hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    opacity: 0.9;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    padding: 12px 32px;
+    background: linear-gradient(135deg, var(--green-accent), var(--green));
+    color: white;
+    font-weight: 600;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: 0.3s;
+  }
+  .hero-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  }
+
+  /* ABOUT SECTION */
+  .about-preview {
+    max-width: 1100px;
+    margin: 80px auto;
+    background: var(--green-light);
+    padding: 60px;
+    border-radius: 40px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  .about-preview h2 {
+    font-size: 2.3rem;
+    color: var(--green);
+    margin-bottom: 15px;
+  }
+  .about-preview p { font-size: 1.1rem; margin-bottom: 25px; }
+  .btn-more {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--green);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: 0.3s;
+  }
+  .btn-more:hover {
+    background: var(--green-accent);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    transform: translateY(-3px);
+  }
+
+  /* SERVICES */
+  .services {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 70px 40px;
+    background: white;
+    border-radius: 40px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  .services h2 {
+    font-size: 2.3rem;
+    margin-bottom: 40px;
+    color: var(--green);
+  }
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+  }
+  .service-item {
+    background: var(--green-light);
+    padding: 25px;
+    border-radius: 18px;
+    font-weight: 600;
+    color: var(--green);
+    font-size: 1.1rem;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+  }
+  .service-item:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  }
+
+  /* FOOTER */
+  footer {
+    background: black;
+    color: white;
+    padding: 40px;
+    text-align: center;
+    margin-top: 80px;
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+  }
+
+  /* MOBILE */
+  @media(max-width:768px){
+    nav ul{ display: none; }
+    .hamburger{ display: flex; }
+    .hero { width: 95%; height: 80vh; }
+    .hero-content h1 { font-size: 2rem; }
+    .hero-content p { font-size: 1rem; }
+  }
+  .brand img.logo {
+  height: 50px; /* adjust as needed */
+  width: auto;
+  display: block;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+  <img src="logo.jpeg" alt="Agape Construction Logo" class="logo">
+</div>
+
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <div></div><div></div><div></div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <video class="hero-video" src="3444432-hd_1920_1080_30fps.mp4" autoplay muted loop playsinline></video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Premium Building & Home Improvement Services</h1>
+    <p>Roofing • Painting • Plumbing • Ceilings • Flooring • Fencing • Full Building Projects</p>
+    <a href="about.html" class="hero-btn">Learn More</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-preview">
+  <h2>About Agape Projects</h2>
+  <p>We proudly serve the Free State with reliable, high-quality workmanship. From repairs to full construction projects, we deliver excellence you can trust.</p>
+  <a href="about.html" class="btn-more">More</a>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <h2>Our Services</h2>
+  <div class="service-grid">
+    <div class="service-item">Roof Leak Repairs</div>
+    <div class="service-item">Interior & Exterior Painting</div>
+    <div class="service-item">Ceilings of All Types</div>
+    <div class="service-item">Flooring</div>
+    <div class="service-item">Plumbing</div>
+    <div class="service-item">Fencing</div>
+    <div class="service-item">Full Building Projects</div>
+    <div class="service-item">And More!</div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Agape Construction — Serving the Free State with excellence.
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('mobileNav').classList.toggle('show');
+}
+</script>
+
+</body>
+</html>

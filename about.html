@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Agape Construction</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --dark: #0a0a0a;
+    --green: #0f3d1f;
+    --green-light: #e8f7ec;
+    --green-accent: #17a84a;
+    --white: #ffffff;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f7f7f7;
+    color: #1a1a1a;
+  }
+
+  /* HEADER */
+  header {
+    width: 100%;
+    background: rgba(0,0,0,0.95);
+    color: white;
+    padding: 18px 40px;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  .brand { font-size: 1.8rem; font-weight: 700; letter-spacing: 1px; }
+
+  nav ul { display:flex; gap: 30px; list-style:none; }
+  nav a { color:white; text-decoration:none; font-weight:600; font-size:1rem; transition:0.3s; }
+  nav a:hover { color: var(--green-accent); transform: translateY(-2px); }
+
+  .hamburger { display: none; cursor:pointer; flex-direction: column; justify-content: space-between; height: 22px; }
+  .hamburger div { width:28px; height:3px; background:white; border-radius:5px; transition:0.3s; }
+  .mobile-nav { position: fixed; top:0; right:-100%; width:70%; height:100vh; background: var(--dark); display:flex; flex-direction: column; gap:30px; padding-top:130px; padding-left:40px; transition:0.5s ease; z-index: 999; }
+  .mobile-nav.show { right:0; }
+  .mobile-nav a { color:white; font-size:1.6rem; text-decoration:none; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 50vh;
+    width: 90%;
+    max-width: 1200px;
+    margin: 100px auto 50px auto;
+    border-radius: 30px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  }
+
+  .hero-overlay { position:absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.35); z-index:1; }
+
+  .hero-content { position:relative; z-index:2; color:white; width:90%; max-width:900px; }
+  .hero-content h1 { font-size:2.5rem; font-weight:700; text-shadow:0 2px 8px rgba(0,0,0,0.5); }
+  .hero-content p { font-size:1.2rem; margin-top:15px; opacity:0.9; }
+
+  /* STORY TIMELINE */
+  .timeline { max-width: 1100px; margin: 50px auto; display: flex; flex-direction: column; gap: 60px; position: relative; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100%;
+    background: var(--green-accent);
+  }
+
+  .timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 20px 40px;
+    background: var(--green-light);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .timeline-item:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.2); }
+
+  .timeline-item.left { left: 0; }
+  .timeline-item.right { left: 50%; transform: translateX(20px); }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--green-accent);
+    border: 4px solid var(--white);
+    z-index: 10;
+  }
+
+  .timeline-item.left::before { right: -10px; }
+  .timeline-item.right::before { left: -10px; }
+
+  .timeline-item h3 { font-size: 1.5rem; margin-bottom: 10px; color: var(--green); }
+  .timeline-item p { font-size: 1rem; }
+
+  /* FOOTER */
+  footer { background:black; color:white; padding:40px; text-align:center; margin-top:80px; border-top-left-radius:50px; border-top-right-radius:50px; }
+
+  /* MOBILE */
+  @media(max-width:768px) {
+    nav ul{ display: none; }
+    .hamburger{ display: flex; }
+    .hero { width: 95%; height: 40vh; }
+    .hero-content h1 { font-size: 2rem; }
+    .hero-content p { font-size: 1rem; }
+    .timeline-item, .timeline-item.right { width: 100%; left:0; transform:none; }
+    .timeline::before { left:20px; }
+    .timeline-item::before { left:-30px !important; }
+  }
+  .brand img.logo {
+  height: 50px; /* adjust as needed */
+  width: auto;
+  display: block;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+  <img src="logo.jpeg" alt="Agape Construction Logo" class="logo">
+</div>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <div></div><div></div><div></div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Our Journey of Excellence</h1>
+    <p>From humble beginnings to a trusted construction partner in the Free State.</p>
+  </div>
+</section>
+
+<!-- TIMELINE / STORY -->
+<section class="timeline">
+  <div class="timeline-item left">
+    <h3>2010 — Humble Beginnings</h3>
+    <p>Agape Construction started as a small family-owned business focusing on residential repairs, building trust one project at a time.</p>
+  </div>
+
+  <div class="timeline-item right">
+    <h3>2014 — Expanding Services</h3>
+    <p>We broadened our offerings to include painting, ceilings, and plumbing. Our clients began to recognize the quality and care in every project.</p>
+  </div>
+
+  <div class="timeline-item left">
+    <h3>2018 — Major Projects</h3>
+    <p>With our growing reputation, we undertook full building projects, combining expertise with attention to detail for larger-scale works.</p>
+  </div>
+
+  <div class="timeline-item right">
+    <h3>2023 — Trusted Partner</h3>
+    <p>Today, Agape Construction is a go-to choice across the Free State, known for reliability, excellence, and delivering every project with pride.</p>
+  </div>
+</section>
+
+<!-- STORYTELLING SECTION -->
+<section class="story-section" style="max-width:1100px; margin:60px auto; padding:50px; background:var(--green-light); border-radius:30px; box-shadow:0 10px 25px rgba(0,0,0,0.1);">
+  <h2 style="text-align:center; font-size:2.3rem; color:var(--green); margin-bottom:30px;">Our Story</h2>
+  
+  <p style="font-size:1.1rem; line-height:1.8; margin-bottom:25px;">
+    It all started with a single vision: to bring quality construction and home improvement services to our community. From fixing small leaks to creating dream homes, every project taught us the value of precision, dedication, and trust.
+  </p>
+  
+  <p style="font-size:1.1rem; line-height:1.8; margin-bottom:25px;">
+    As the years went by, our team grew stronger, embracing new skills and challenges. We learned that building is more than just bricks and mortar — it’s about creating spaces where memories are made, and families feel safe and proud.
+  </p>
+  
+  <p style="font-size:1.1rem; line-height:1.8;">
+    Today, Agape Construction stands as a trusted partner for countless homes and businesses. Every nail, every brushstroke, and every tile reflects our journey, our growth, and our promise to always deliver excellence.
+  </p>
+</section>
+
+
+<footer>
+  © 2025 Agape Construction — Serving the Free State with excellence.
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('mobileNav').classList.toggle('show');
+}
+</script>
+
+</body>
+</html>
